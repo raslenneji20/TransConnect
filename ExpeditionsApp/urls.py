@@ -7,4 +7,5 @@ urlpatterns = [
     path('create/', views.ExpeditionCreateview.as_view(), name='create'),
     path('delete/<str:reference>/', views.supprimer_expedition, name='delete'),
     path('<str:reference>/', views.detail_expedition, name='detail'),
+    
 ]

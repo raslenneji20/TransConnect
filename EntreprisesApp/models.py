@@ -64,6 +64,7 @@ class Utilisateur(AbstractUser):
         ADMIN = 'admin', 'Administrateur'
         GERANT = 'gerant', 'Gérant'
         CHARGEUR = 'chargeur', 'Chargeur'
+        TRANSPORTEUR = 'transporteur', 'Transporteur'
 
     user_id = models.CharField(
         max_length=8,

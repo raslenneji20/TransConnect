@@ -1,8 +1,18 @@
 from django.contrib import admin
 from django.urls import path, include
 from EntreprisesApp import views as entreprise_views
-
+from ExpeditionsApp.api_views import  ExpeditionViewSet
+from VehiculesApp.api_views import  VehiculeViewSet
+from rest_framework.routers import DefaultRouter
+from EntreprisesApp.api_views import  EntrepriseViewSet
+from OffresApp.api_views import  OffreViewSet
+router=DefaultRouter()
+router.register('expeditions',ExpeditionViewSet)
+router.register('vehicules',VehiculeViewSet)
+router.register('entreprises',EntrepriseViewSet)
+router.register('offres',OffreViewSet)
 urlpatterns = [
+    path('api/',include(router.urls)),
     path('', entreprise_views.home, name='home'),
     path('home/', entreprise_views.home, name='home_alt'),
     path('admin/', admin.site.urls),
@@ -11,5 +21,5 @@ urlpatterns = [
     path('entreprises/', include('EntreprisesApp.urls')),
     path('vehicules/', include('VehiculesApp.urls')),
     path('offres/', include('OffresApp.urls')),
-
+    path('api-auth/', include('rest_framework.urls')),
 ]
