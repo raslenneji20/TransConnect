@@ -12,6 +12,10 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 import os
+from datetime import timedelta
+from dotenv import load_dotenv
+
+load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "^v+q#xg=p0(1c&lps8y3$a5i&#)rvni@0!pfv2t7ygtsfa^6_%"
+SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-development-only")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -166,4 +170,9 @@ REST_FRAMEWORK = {
 'DEFAULT_PERMISSION_CLASSES': [
  'rest_framework.permissions.IsAuthenticated',
 ],
+}
+SIMPLE_JWT = {
+'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),
+'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+'USER_ID_FIELD': 'user_id', # clé primaire personnalisée de Utilisateur
 }

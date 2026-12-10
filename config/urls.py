@@ -6,6 +6,8 @@ from VehiculesApp.api_views import  VehiculeViewSet
 from rest_framework.routers import DefaultRouter
 from EntreprisesApp.api_views import  EntrepriseViewSet
 from OffresApp.api_views import  OffreViewSet
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from rest_framework.authtoken.views import obtain_auth_token
 router=DefaultRouter()
 router.register('expeditions',ExpeditionViewSet)
 router.register('vehicules',VehiculeViewSet)
@@ -22,4 +24,7 @@ urlpatterns = [
     path('vehicules/', include('VehiculesApp.urls')),
     path('offres/', include('OffresApp.urls')),
     path('api-auth/', include('rest_framework.urls')),
+    path('api/auth/jwt/', TokenObtainPairView.as_view()),
+    path('api/auth/jwt/refresh/', TokenRefreshView.as_view()),
+    path('api/auth/token/', obtain_auth_token),
 ]
