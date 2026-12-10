@@ -9,6 +9,7 @@ from .models import Entreprise, Utilisateur
 class RegistrationForm(UserCreationForm):
     role = forms.ChoiceField(
         choices=(
+            (Utilisateur.Role.GERANT, 'Gérant / transporteur'),
             (Utilisateur.Role.TRANSPORTEUR, 'transporteur'),
             (Utilisateur.Role.CHARGEUR, 'Chargeur'),
         ),
